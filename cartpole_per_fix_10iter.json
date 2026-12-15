@@ -1,0 +1,1238 @@
+{
+  "O": {
+    "456": {
+      "condition": "O",
+      "seed": 456,
+      "env_name": "CartPole-v1",
+      "total_iterations": 10,
+      "rollout_steps": 1024,
+      "fifo_capacity": 500,
+      "active_query": false,
+      "uncertainty_beta": 0.0,
+      "value_clipping": false,
+      "artifact_dir": "cartpole_artifacts",
+      "squash_actions": true,
+      "clip_actions": true,
+      "iteration": [
+        1,
+        10
+      ],
+      "eval_mean": [
+        24.4,
+        260.6
+      ],
+      "eval_std": [
+        5.0039984012787215,
+        96.39626548782894
+      ],
+      "out_of_bounds_action_fraction": [
+        null,
+        null
+      ],
+      "policy_loss": [
+        -0.015478839469142257,
+        -0.005570723058190197
+      ],
+      "value_loss": [
+        66.03511955738068,
+        63.70778948068619
+      ],
+      "oracle_agreement": [
+        100.0,
+        100.0
+      ],
+      "reward_correlation": [
+        1.0,
+        1.0
+      ],
+      "reward_model_loss": [
+        0.0,
+        0.0
+      ],
+      "ensemble_disagreement": [
+        0.0,
+        0.0
+      ],
+      "num_preferences": [
+        0,
+        0
+      ],
+      "reward_mean": [
+        1.0,
+        1.0
+      ],
+      "reward_std": [
+        0.0,
+        0.0
+      ],
+      "final_return": 260.6,
+      "final_std": 96.39626548782894
+    },
+    "42": {
+      "condition": "O",
+      "seed": 42,
+      "env_name": "CartPole-v1",
+      "total_iterations": 10,
+      "rollout_steps": 1024,
+      "fifo_capacity": 500,
+      "active_query": false,
+      "uncertainty_beta": 0.0,
+      "value_clipping": false,
+      "artifact_dir": "cartpole_artifacts",
+      "squash_actions": true,
+      "clip_actions": true,
+      "iteration": [
+        1,
+        10
+      ],
+      "eval_mean": [
+        166.7,
+        500.0
+      ],
+      "eval_std": [
+        40.49703692864454,
+        0.0
+      ],
+      "out_of_bounds_action_fraction": [
+        null,
+        null
+      ],
+      "policy_loss": [
+        -0.025429933657869698,
+        -0.008643273421330377
+      ],
+      "value_loss": [
+        86.82382118701935,
+        57.76970897912979
+      ],
+      "oracle_agreement": [
+        100.0,
+        100.0
+      ],
+      "reward_correlation": [
+        1.0,
+        1.0
+      ],
+      "reward_model_loss": [
+        0.0,
+        0.0
+      ],
+      "ensemble_disagreement": [
+        0.0,
+        0.0
+      ],
+      "num_preferences": [
+        0,
+        0
+      ],
+      "reward_mean": [
+        1.0,
+        1.0
+      ],
+      "reward_std": [
+        0.0,
+        0.0
+      ],
+      "final_return": 500.0,
+      "final_std": 0.0
+    },
+    "123": {
+      "condition": "O",
+      "seed": 123,
+      "env_name": "CartPole-v1",
+      "total_iterations": 10,
+      "rollout_steps": 1024,
+      "fifo_capacity": 500,
+      "active_query": false,
+      "uncertainty_beta": 0.0,
+      "value_clipping": false,
+      "artifact_dir": "cartpole_artifacts",
+      "squash_actions": true,
+      "clip_actions": true,
+      "iteration": [
+        1,
+        10
+      ],
+      "eval_mean": [
+        154.2,
+        464.3
+      ],
+      "eval_std": [
+        58.415408926070185,
+        48.61285838129661
+      ],
+      "out_of_bounds_action_fraction": [
+        null,
+        null
+      ],
+      "policy_loss": [
+        -0.0192861451592762,
+        -0.009239660360617564
+      ],
+      "value_loss": [
+        88.85611743927002,
+        56.34089930057526
+      ],
+      "oracle_agreement": [
+        100.0,
+        100.0
+      ],
+      "reward_correlation": [
+        1.0,
+        1.0
+      ],
+      "reward_model_loss": [
+        0.0,
+        0.0
+      ],
+      "ensemble_disagreement": [
+        0.0,
+        0.0
+      ],
+      "num_preferences": [
+        0,
+        0
+      ],
+      "reward_mean": [
+        1.0,
+        1.0
+      ],
+      "reward_std": [
+        0.0,
+        0.0
+      ],
+      "final_return": 464.3,
+      "final_std": 48.61285838129661
+    }
+  },
+  "B": {
+    "42": {
+      "condition": "B",
+      "seed": 42,
+      "env_name": "CartPole-v1",
+      "total_iterations": 10,
+      "rollout_steps": 1024,
+      "fifo_capacity": 500,
+      "active_query": false,
+      "uncertainty_beta": 0.0,
+      "value_clipping": false,
+      "artifact_dir": "cartpole_artifacts",
+      "squash_actions": true,
+      "clip_actions": true,
+      "iteration": [
+        1,
+        10
+      ],
+      "eval_mean": [
+        9.7,
+        334.2
+      ],
+      "eval_std": [
+        0.7810249675906655,
+        103.55752024841074
+      ],
+      "out_of_bounds_action_fraction": [
+        null,
+        null
+      ],
+      "policy_loss": [
+        -0.007783783250488341,
+        -0.008200618100818246
+      ],
+      "value_loss": [
+        0.0036219843110302462,
+        0.0020530820642306936
+      ],
+      "oracle_agreement": [
+        50.0,
+        50.0
+      ],
+      "reward_correlation": [
+        0.0,
+        0.0
+      ],
+      "reward_model_loss": [
+        0.0,
+        0.6931492000818252
+      ],
+      "ensemble_disagreement": [
+        0.0,
+        0.0
+      ],
+      "num_preferences": [
+        10,
+        100
+      ],
+      "reward_mean": [
+        0.009346270002424717,
+        0.018188651651144028
+      ],
+      "reward_std": [
+        0.008353756740689278,
+        0.0038408045656979084
+      ],
+      "final_return": 334.2,
+      "final_std": 103.55752024841074
+    },
+    "456": {
+      "condition": "B",
+      "seed": 456,
+      "env_name": "CartPole-v1",
+      "total_iterations": 10,
+      "rollout_steps": 1024,
+      "fifo_capacity": 500,
+      "active_query": false,
+      "uncertainty_beta": 0.0,
+      "value_clipping": false,
+      "artifact_dir": "cartpole_artifacts",
+      "squash_actions": true,
+      "clip_actions": true,
+      "iteration": [
+        1,
+        10
+      ],
+      "eval_mean": [
+        9.6,
+        16.1
+      ],
+      "eval_std": [
+        0.4898979485566356,
+        2.5865034312755126
+      ],
+      "out_of_bounds_action_fraction": [
+        null,
+        null
+      ],
+      "policy_loss": [
+        -0.031119788275100292,
+        -0.03902677657315508
+      ],
+      "value_loss": [
+        0.0035892277883249335,
+        0.000861597883340437
+      ],
+      "oracle_agreement": [
+        50.0,
+        50.0
+      ],
+      "reward_correlation": [
+        0.0,
+        0.0
+      ],
+      "reward_model_loss": [
+        0.0,
+        0.6931476280093193
+      ],
+      "ensemble_disagreement": [
+        0.0,
+        0.0
+      ],
+      "num_preferences": [
+        10,
+        100
+      ],
+      "reward_mean": [
+        -0.01134590432047844,
+        0.019494175910949707
+      ],
+      "reward_std": [
+        0.01038680225610733,
+        0.0004244263400323689
+      ],
+      "final_return": 16.1,
+      "final_std": 2.5865034312755126
+    },
+    "123": {
+      "condition": "B",
+      "seed": 123,
+      "env_name": "CartPole-v1",
+      "total_iterations": 10,
+      "rollout_steps": 1024,
+      "fifo_capacity": 500,
+      "active_query": false,
+      "uncertainty_beta": 0.0,
+      "value_clipping": false,
+      "artifact_dir": "cartpole_artifacts",
+      "squash_actions": true,
+      "clip_actions": true,
+      "iteration": [
+        1,
+        10
+      ],
+      "eval_mean": [
+        10.9,
+        349.6
+      ],
+      "eval_std": [
+        1.5132745950421556,
+        120.2474116145541
+      ],
+      "out_of_bounds_action_fraction": [
+        null,
+        null
+      ],
+      "policy_loss": [
+        -0.04810409764177166,
+        -0.0185032133187633
+      ],
+      "value_loss": [
+        0.00273288021053304,
+        0.009996786259580403
+      ],
+      "oracle_agreement": [
+        50.0,
+        50.0
+      ],
+      "reward_correlation": [
+        0.0,
+        0.0
+      ],
+      "reward_model_loss": [
+        0.0,
+        0.6931481927633285
+      ],
+      "ensemble_disagreement": [
+        0.0,
+        0.0
+      ],
+      "num_preferences": [
+        10,
+        100
+      ],
+      "reward_mean": [
+        0.002359742298722267,
+        0.012792406603693962
+      ],
+      "reward_std": [
+        0.007292488124221563,
+        0.002335446421056986
+      ],
+      "final_return": 349.6,
+      "final_std": 120.2474116145541
+    }
+  },
+  "N": {
+    "42": {
+      "condition": "N",
+      "seed": 42,
+      "env_name": "CartPole-v1",
+      "total_iterations": 10,
+      "rollout_steps": 1024,
+      "fifo_capacity": 500,
+      "active_query": false,
+      "uncertainty_beta": 0.0,
+      "value_clipping": false,
+      "artifact_dir": "cartpole_artifacts",
+      "squash_actions": true,
+      "clip_actions": true,
+      "iteration": [
+        1,
+        10
+      ],
+      "eval_mean": [
+        9.1,
+        9.6
+      ],
+      "eval_std": [
+        0.9433981132056604,
+        0.4898979485566356
+      ],
+      "out_of_bounds_action_fraction": [
+        null,
+        null
+      ],
+      "policy_loss": [
+        -0.030138529613032004,
+        -0.001047245250083506
+      ],
+      "value_loss": [
+        10.20151782631874,
+        0.007920647299033589
+      ],
+      "oracle_agreement": [
+        50.0,
+        50.0
+      ],
+      "reward_correlation": [
+        0.0,
+        0.0
+      ],
+      "reward_model_loss": [
+        0.0,
+        0.6931474879384041
+      ],
+      "ensemble_disagreement": [
+        0.0,
+        0.0
+      ],
+      "num_preferences": [
+        10,
+        100
+      ],
+      "reward_mean": [
+        7.171183824539185e-08,
+        0.14096955955028534
+      ],
+      "reward_std": [
+        0.8353748321533203,
+        0.05246594920754433
+      ],
+      "final_return": 9.6,
+      "final_std": 0.4898979485566356
+    },
+    "123": {
+      "condition": "N",
+      "seed": 123,
+      "env_name": "CartPole-v1",
+      "total_iterations": 10,
+      "rollout_steps": 1024,
+      "fifo_capacity": 500,
+      "active_query": false,
+      "uncertainty_beta": 0.0,
+      "value_clipping": false,
+      "artifact_dir": "cartpole_artifacts",
+      "squash_actions": true,
+      "clip_actions": true,
+      "iteration": [
+        1,
+        10
+      ],
+      "eval_mean": [
+        11.4,
+        79.1
+      ],
+      "eval_std": [
+        1.624807680927192,
+        7.2034713853808015
+      ],
+      "out_of_bounds_action_fraction": [
+        null,
+        null
+      ],
+      "policy_loss": [
+        -0.04786175993504003,
+        -0.03711607895093039
+      ],
+      "value_loss": [
+        21.014901602268218,
+        37.417276322841644
+      ],
+      "oracle_agreement": [
+        50.0,
+        50.0
+      ],
+      "reward_correlation": [
+        0.0,
+        0.0
+      ],
+      "reward_model_loss": [
+        0.0,
+        0.6931477755308151
+      ],
+      "ensemble_disagreement": [
+        0.0,
+        0.0
+      ],
+      "num_preferences": [
+        10,
+        100
+      ],
+      "reward_mean": [
+        3.725290298461914e-09,
+        1.0122504234313965
+      ],
+      "reward_std": [
+        0.7292481064796448,
+        0.18552464246749878
+      ],
+      "final_return": 79.1,
+      "final_std": 7.2034713853808015
+    },
+    "456": {
+      "condition": "N",
+      "seed": 456,
+      "env_name": "CartPole-v1",
+      "total_iterations": 10,
+      "rollout_steps": 1024,
+      "fifo_capacity": 500,
+      "active_query": false,
+      "uncertainty_beta": 0.0,
+      "value_clipping": false,
+      "artifact_dir": "cartpole_artifacts",
+      "squash_actions": true,
+      "clip_actions": true,
+      "iteration": [
+        1,
+        10
+      ],
+      "eval_mean": [
+        9.6,
+        254.6
+      ],
+      "eval_std": [
+        0.4898979485566356,
+        24.852364072659167
+      ],
+      "out_of_bounds_action_fraction": [
+        null,
+        null
+      ],
+      "policy_loss": [
+        -0.053713847999460995,
+        -0.020298164829728193
+      ],
+      "value_loss": [
+        26.861610567569734,
+        54.89375672340393
+      ],
+      "oracle_agreement": [
+        50.0,
+        50.0
+      ],
+      "reward_correlation": [
+        0.0,
+        0.0
+      ],
+      "reward_model_loss": [
+        0.0,
+        0.6931478172540665
+      ],
+      "ensemble_disagreement": [
+        0.0,
+        0.0
+      ],
+      "num_preferences": [
+        10,
+        100
+      ],
+      "reward_mean": [
+        -1.0989606380462646e-07,
+        1.037168264389038
+      ],
+      "reward_std": [
+        0.9995467066764832,
+        0.12842918932437897
+      ],
+      "final_return": 254.6,
+      "final_std": 24.852364072659167
+    }
+  },
+  "F": {
+    "42": {
+      "condition": "F",
+      "seed": 42,
+      "env_name": "CartPole-v1",
+      "total_iterations": 10,
+      "rollout_steps": 1024,
+      "fifo_capacity": 500,
+      "active_query": false,
+      "uncertainty_beta": 0.0,
+      "value_clipping": false,
+      "artifact_dir": "cartpole_artifacts",
+      "squash_actions": true,
+      "clip_actions": true,
+      "iteration": [
+        1,
+        10
+      ],
+      "eval_mean": [
+        9.7,
+        334.2
+      ],
+      "eval_std": [
+        0.7810249675906655,
+        103.55752024841074
+      ],
+      "out_of_bounds_action_fraction": [
+        null,
+        null
+      ],
+      "policy_loss": [
+        -0.007783783250488341,
+        -0.008200618100818246
+      ],
+      "value_loss": [
+        0.0036219843110302462,
+        0.0020530820642306936
+      ],
+      "oracle_agreement": [
+        50.0,
+        50.0
+      ],
+      "reward_correlation": [
+        0.0,
+        0.0
+      ],
+      "reward_model_loss": [
+        0.0,
+        0.6931492000818252
+      ],
+      "ensemble_disagreement": [
+        0.0,
+        0.0
+      ],
+      "num_preferences": [
+        10,
+        100
+      ],
+      "reward_mean": [
+        0.009346270002424717,
+        0.018188651651144028
+      ],
+      "reward_std": [
+        0.008353756740689278,
+        0.0038408045656979084
+      ],
+      "final_return": 334.2,
+      "final_std": 103.55752024841074
+    },
+    "123": {
+      "condition": "F",
+      "seed": 123,
+      "env_name": "CartPole-v1",
+      "total_iterations": 10,
+      "rollout_steps": 1024,
+      "fifo_capacity": 500,
+      "active_query": false,
+      "uncertainty_beta": 0.0,
+      "value_clipping": false,
+      "artifact_dir": "cartpole_artifacts",
+      "squash_actions": true,
+      "clip_actions": true,
+      "iteration": [
+        1,
+        10
+      ],
+      "eval_mean": [
+        10.9,
+        349.6
+      ],
+      "eval_std": [
+        1.5132745950421556,
+        120.2474116145541
+      ],
+      "out_of_bounds_action_fraction": [
+        null,
+        null
+      ],
+      "policy_loss": [
+        -0.04810409764177166,
+        -0.0185032133187633
+      ],
+      "value_loss": [
+        0.00273288021053304,
+        0.009996786259580403
+      ],
+      "oracle_agreement": [
+        50.0,
+        50.0
+      ],
+      "reward_correlation": [
+        0.0,
+        0.0
+      ],
+      "reward_model_loss": [
+        0.0,
+        0.6931481927633285
+      ],
+      "ensemble_disagreement": [
+        0.0,
+        0.0
+      ],
+      "num_preferences": [
+        10,
+        100
+      ],
+      "reward_mean": [
+        0.002359742298722267,
+        0.012792406603693962
+      ],
+      "reward_std": [
+        0.007292488124221563,
+        0.002335446421056986
+      ],
+      "final_return": 349.6,
+      "final_std": 120.2474116145541
+    },
+    "456": {
+      "condition": "F",
+      "seed": 456,
+      "env_name": "CartPole-v1",
+      "total_iterations": 10,
+      "rollout_steps": 1024,
+      "fifo_capacity": 500,
+      "active_query": false,
+      "uncertainty_beta": 0.0,
+      "value_clipping": false,
+      "artifact_dir": "cartpole_artifacts",
+      "squash_actions": true,
+      "clip_actions": true,
+      "iteration": [
+        1,
+        10
+      ],
+      "eval_mean": [
+        9.6,
+        16.1
+      ],
+      "eval_std": [
+        0.4898979485566356,
+        2.5865034312755126
+      ],
+      "out_of_bounds_action_fraction": [
+        null,
+        null
+      ],
+      "policy_loss": [
+        -0.031119788275100292,
+        -0.03902677657315508
+      ],
+      "value_loss": [
+        0.0035892277883249335,
+        0.000861597883340437
+      ],
+      "oracle_agreement": [
+        50.0,
+        50.0
+      ],
+      "reward_correlation": [
+        0.0,
+        0.0
+      ],
+      "reward_model_loss": [
+        0.0,
+        0.6931476280093193
+      ],
+      "ensemble_disagreement": [
+        0.0,
+        0.0
+      ],
+      "num_preferences": [
+        10,
+        100
+      ],
+      "reward_mean": [
+        -0.01134590432047844,
+        0.019494175910949707
+      ],
+      "reward_std": [
+        0.01038680225610733,
+        0.0004244263400323689
+      ],
+      "final_return": 16.1,
+      "final_std": 2.5865034312755126
+    }
+  },
+  "E": {
+    "42": {
+      "condition": "E",
+      "seed": 42,
+      "env_name": "CartPole-v1",
+      "total_iterations": 10,
+      "rollout_steps": 1024,
+      "fifo_capacity": 500,
+      "active_query": false,
+      "uncertainty_beta": 0.0,
+      "value_clipping": false,
+      "artifact_dir": "cartpole_artifacts",
+      "squash_actions": true,
+      "clip_actions": true,
+      "iteration": [
+        1,
+        10
+      ],
+      "eval_mean": [
+        9.6,
+        269.8
+      ],
+      "eval_std": [
+        0.6633249580710799,
+        49.42833195648018
+      ],
+      "out_of_bounds_action_fraction": [
+        null,
+        null
+      ],
+      "policy_loss": [
+        -0.017383261967916043,
+        -0.012640329380519687
+      ],
+      "value_loss": [
+        0.0028830618954089004,
+        0.007925163132313173
+      ],
+      "oracle_agreement": [
+        50.0,
+        50.0
+      ],
+      "reward_correlation": [
+        0.0,
+        0.0
+      ],
+      "reward_model_loss": [
+        0.0,
+        0.6931584864854813
+      ],
+      "ensemble_disagreement": [
+        0.009635780937969685,
+        0.006915849633514881
+      ],
+      "num_preferences": [
+        10,
+        100
+      ],
+      "reward_mean": [
+        0.009360885247588158,
+        0.011656781658530235
+      ],
+      "reward_std": [
+        0.006158275529742241,
+        0.0015855003148317337
+      ],
+      "final_return": 269.8,
+      "final_std": 49.42833195648018
+    },
+    "123": {
+      "condition": "E",
+      "seed": 123,
+      "env_name": "CartPole-v1",
+      "total_iterations": 10,
+      "rollout_steps": 1024,
+      "fifo_capacity": 500,
+      "active_query": false,
+      "uncertainty_beta": 0.0,
+      "value_clipping": false,
+      "artifact_dir": "cartpole_artifacts",
+      "squash_actions": true,
+      "clip_actions": true,
+      "iteration": [
+        1,
+        10
+      ],
+      "eval_mean": [
+        11.0,
+        218.3
+      ],
+      "eval_std": [
+        1.4142135623730951,
+        35.31586045957255
+      ],
+      "out_of_bounds_action_fraction": [
+        null,
+        null
+      ],
+      "policy_loss": [
+        -0.03520794605428819,
+        -0.005938522395445034
+      ],
+      "value_loss": [
+        0.002091690292581916,
+        0.0002412998359204721
+      ],
+      "oracle_agreement": [
+        50.0,
+        50.0
+      ],
+      "reward_correlation": [
+        0.0,
+        0.0
+      ],
+      "reward_model_loss": [
+        0.0,
+        0.6931526864568393
+      ],
+      "ensemble_disagreement": [
+        0.012653139419853687,
+        0.010369506664574146
+      ],
+      "num_preferences": [
+        10,
+        100
+      ],
+      "reward_mean": [
+        0.005097772926092148,
+        0.0016543548554182053
+      ],
+      "reward_std": [
+        0.004640971776098013,
+        0.001274054404348135
+      ],
+      "final_return": 218.3,
+      "final_std": 35.31586045957255
+    },
+    "456": {
+      "condition": "E",
+      "seed": 456,
+      "env_name": "CartPole-v1",
+      "total_iterations": 10,
+      "rollout_steps": 1024,
+      "fifo_capacity": 500,
+      "active_query": false,
+      "uncertainty_beta": 0.0,
+      "value_clipping": false,
+      "artifact_dir": "cartpole_artifacts",
+      "squash_actions": true,
+      "clip_actions": true,
+      "iteration": [
+        1,
+        10
+      ],
+      "eval_mean": [
+        9.6,
+        16.2
+      ],
+      "eval_std": [
+        0.4898979485566356,
+        2.481934729198171
+      ],
+      "out_of_bounds_action_fraction": [
+        null,
+        null
+      ],
+      "policy_loss": [
+        -0.02671378151862882,
+        -0.0520253834372852
+      ],
+      "value_loss": [
+        0.0004141670684475685,
+        0.0006347256019580527
+      ],
+      "oracle_agreement": [
+        50.0,
+        50.0
+      ],
+      "reward_correlation": [
+        0.0,
+        0.0
+      ],
+      "reward_model_loss": [
+        0.0,
+        0.6931477646032969
+      ],
+      "ensemble_disagreement": [
+        0.013250617310404778,
+        0.013011428527534008
+      ],
+      "num_preferences": [
+        10,
+        100
+      ],
+      "reward_mean": [
+        -0.002532543381676078,
+        0.016753723844885826
+      ],
+      "reward_std": [
+        0.005952787585556507,
+        0.00044751144014298916
+      ],
+      "final_return": 16.2,
+      "final_std": 2.481934729198171
+    }
+  },
+  "A": {
+    "456": {
+      "condition": "A",
+      "seed": 456,
+      "env_name": "CartPole-v1",
+      "total_iterations": 10,
+      "rollout_steps": 1024,
+      "fifo_capacity": 500,
+      "active_query": false,
+      "uncertainty_beta": 0.0,
+      "value_clipping": false,
+      "artifact_dir": "cartpole_artifacts",
+      "squash_actions": true,
+      "clip_actions": true,
+      "iteration": [
+        1,
+        10
+      ],
+      "eval_mean": [
+        9.6,
+        125.5
+      ],
+      "eval_std": [
+        0.4898979485566356,
+        3.930648801406709
+      ],
+      "out_of_bounds_action_fraction": [
+        null,
+        null
+      ],
+      "policy_loss": [
+        -0.05817403307883069,
+        -0.04599689971655607
+      ],
+      "value_loss": [
+        7.696197098493576,
+        12.886261236667632
+      ],
+      "oracle_agreement": [
+        50.0,
+        50.0
+      ],
+      "reward_correlation": [
+        0.0,
+        0.0
+      ],
+      "reward_model_loss": [
+        0.0,
+        0.6931476066509883
+      ],
+      "ensemble_disagreement": [
+        0.013250617310404778,
+        0.022875618189573288
+      ],
+      "num_preferences": [
+        10,
+        100
+      ],
+      "reward_mean": [
+        -2.421438694000244e-08,
+        1.0339860916137695
+      ],
+      "reward_std": [
+        0.5952781438827515,
+        0.051482606679201126
+      ],
+      "final_return": 125.5,
+      "final_std": 3.930648801406709
+    },
+    "42": {
+      "condition": "A",
+      "seed": 42,
+      "env_name": "CartPole-v1",
+      "total_iterations": 10,
+      "rollout_steps": 1024,
+      "fifo_capacity": 500,
+      "active_query": false,
+      "uncertainty_beta": 0.0,
+      "value_clipping": false,
+      "artifact_dir": "cartpole_artifacts",
+      "squash_actions": true,
+      "clip_actions": true,
+      "iteration": [
+        1,
+        10
+      ],
+      "eval_mean": [
+        9.1,
+        9.6
+      ],
+      "eval_std": [
+        0.9433981132056604,
+        0.4898979485566356
+      ],
+      "out_of_bounds_action_fraction": [
+        null,
+        null
+      ],
+      "policy_loss": [
+        -0.029682611487805842,
+        -0.003438668529270217
+      ],
+      "value_loss": [
+        3.2755648992955684,
+        0.1450835135532543
+      ],
+      "oracle_agreement": [
+        50.0,
+        50.0
+      ],
+      "reward_correlation": [
+        0.0,
+        0.0
+      ],
+      "reward_model_loss": [
+        0.0,
+        0.6931478078166644
+      ],
+      "ensemble_disagreement": [
+        0.009635780937969685,
+        0.0019802928436547518
+      ],
+      "num_preferences": [
+        10,
+        100
+      ],
+      "reward_mean": [
+        4.563480615615845e-08,
+        0.44099852442741394
+      ],
+      "reward_std": [
+        0.6158269643783569,
+        0.03704621270298958
+      ],
+      "final_return": 9.6,
+      "final_std": 0.4898979485566356
+    },
+    "123": {
+      "condition": "A",
+      "seed": 123,
+      "env_name": "CartPole-v1",
+      "total_iterations": 10,
+      "rollout_steps": 1024,
+      "fifo_capacity": 500,
+      "active_query": false,
+      "uncertainty_beta": 0.0,
+      "value_clipping": false,
+      "artifact_dir": "cartpole_artifacts",
+      "squash_actions": true,
+      "clip_actions": true,
+      "iteration": [
+        1,
+        10
+      ],
+      "eval_mean": [
+        12.2,
+        9.6
+      ],
+      "eval_std": [
+        1.6,
+        0.9165151389911681
+      ],
+      "out_of_bounds_action_fraction": [
+        null,
+        null
+      ],
+      "policy_loss": [
+        -0.04847344449954107,
+        -0.008137918711872772
+      ],
+      "value_loss": [
+        5.3171179875731465,
+        0.09947776884946506
+      ],
+      "oracle_agreement": [
+        50.0,
+        50.0
+      ],
+      "reward_correlation": [
+        0.0,
+        0.0
+      ],
+      "reward_model_loss": [
+        0.0,
+        0.6931479160984356
+      ],
+      "ensemble_disagreement": [
+        0.012653139419853687,
+        0.0045544165186584
+      ],
+      "num_preferences": [
+        10,
+        100
+      ],
+      "reward_mean": [
+        4.7031790018081665e-08,
+        0.1400088518857956
+      ],
+      "reward_std": [
+        0.46409666538238525,
+        0.03781625255942345
+      ],
+      "final_return": 9.6,
+      "final_std": 0.9165151389911681
+    }
+  }
+}

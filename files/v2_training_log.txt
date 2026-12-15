@@ -1,0 +1,350 @@
+======================================================================
+PREFERENCE-BASED RL - VERSION 2
+======================================================================
+Key changes from v1:
+  1. Much smaller segment buffer (800 max)
+  2. Only sample preferences from recent 50% of segments
+  3. Sliding window on preferences (clear old ones)
+  4. 50-iteration warmup with TRUE reward
+  5. Lower reward model learning rate (5e-5)
+  6. Agreement measured on RECENT segments only
+======================================================================
+
+======================================================================
+BASELINE — Seed 42
+======================================================================
+/home/skyknight/pbrl_halfcheetah/pbrl_env/lib/python3.10/site-packages/gymnasium/envs/registration.py:512: DeprecationWarning: [33mWARN: The environment HalfCheetah-v4 is out of date. You should consider upgrading to version `v5`.[0m
+  logger.deprecation(
+/home/skyknight/pbrl_halfcheetah/pbrl_env/lib/python3.10/site-packages/gymnasium/envs/registration.py:512: DeprecationWarning: [33mWARN: The environment HalfCheetah-v4 is out of date. You should consider upgrading to version `v5`.[0m
+  logger.deprecation(
+  [Baseline seed=42] Iter    1/500 | Eval:     15.8 ±    0.7 | Time: 5s
+  [Baseline seed=42] Iter   10/500 | Eval:    169.5 ±    5.9 | Time: 26s
+  [Baseline seed=42] Iter   20/500 | Eval:    233.9 ±  181.6 | Time: 48s
+  [Baseline seed=42] Iter   30/500 | Eval:    144.2 ±  149.2 | Time: 69s
+  [Baseline seed=42] Iter   40/500 | Eval:    120.9 ±   21.7 | Time: 91s
+  [Baseline seed=42] Iter   50/500 | Eval:     19.6 ±  116.8 | Time: 112s
+  [Baseline seed=42] Iter   60/500 | Eval:      3.1 ±   47.6 | Time: 134s
+  [Baseline seed=42] Iter   70/500 | Eval:    188.4 ±   27.9 | Time: 156s
+  [Baseline seed=42] Iter   80/500 | Eval:    338.1 ±   46.3 | Time: 177s
+  [Baseline seed=42] Iter   90/500 | Eval:    529.4 ±   48.7 | Time: 200s
+  [Baseline seed=42] Iter  100/500 | Eval:    673.8 ±   39.3 | Time: 223s
+  [Baseline seed=42] Iter  110/500 | Eval:    867.1 ±   67.5 | Time: 246s
+  [Baseline seed=42] Iter  120/500 | Eval:    825.5 ±   63.9 | Time: 269s
+  [Baseline seed=42] Iter  130/500 | Eval:    943.7 ±   46.6 | Time: 290s
+  [Baseline seed=42] Iter  140/500 | Eval:    906.7 ±   44.6 | Time: 312s
+  [Baseline seed=42] Iter  150/500 | Eval:    931.1 ±   72.1 | Time: 332s
+  [Baseline seed=42] Iter  160/500 | Eval:   1010.3 ±   65.3 | Time: 354s
+  [Baseline seed=42] Iter  170/500 | Eval:   1142.9 ±  108.1 | Time: 375s
+  [Baseline seed=42] Iter  180/500 | Eval:   1176.0 ±   77.6 | Time: 396s
+  [Baseline seed=42] Iter  190/500 | Eval:   1142.4 ±  123.8 | Time: 418s
+  [Baseline seed=42] Iter  200/500 | Eval:   1223.1 ±  126.2 | Time: 440s
+  [Baseline seed=42] Iter  210/500 | Eval:   1288.4 ±  112.0 | Time: 463s
+  [Baseline seed=42] Iter  220/500 | Eval:   1374.2 ±  113.9 | Time: 485s
+  [Baseline seed=42] Iter  230/500 | Eval:   1374.8 ±   84.7 | Time: 507s
+  [Baseline seed=42] Iter  240/500 | Eval:   1281.0 ±  169.0 | Time: 529s
+  [Baseline seed=42] Iter  250/500 | Eval:   1265.4 ±  341.8 | Time: 550s
+  [Baseline seed=42] Iter  260/500 | Eval:   1462.8 ±  139.7 | Time: 572s
+  [Baseline seed=42] Iter  270/500 | Eval:   1236.9 ±  516.4 | Time: 593s
+  [Baseline seed=42] Iter  280/500 | Eval:   1355.3 ±   92.8 | Time: 615s
+  [Baseline seed=42] Iter  290/500 | Eval:   1201.4 ±  538.3 | Time: 636s
+  [Baseline seed=42] Iter  300/500 | Eval:   1227.4 ±  615.9 | Time: 656s
+  [Baseline seed=42] Iter  310/500 | Eval:   1141.3 ±  512.7 | Time: 677s
+  [Baseline seed=42] Iter  320/500 | Eval:   1196.2 ±  545.6 | Time: 699s
+  [Baseline seed=42] Iter  330/500 | Eval:   1218.9 ±  634.8 | Time: 720s
+  [Baseline seed=42] Iter  340/500 | Eval:   1401.3 ±  103.5 | Time: 741s
+  [Baseline seed=42] Iter  350/500 | Eval:   1469.1 ±   92.9 | Time: 762s
+  [Baseline seed=42] Iter  360/500 | Eval:   1473.7 ±  133.9 | Time: 784s
+  [Baseline seed=42] Iter  370/500 | Eval:   1472.6 ±  192.8 | Time: 805s
+  [Baseline seed=42] Iter  380/500 | Eval:   1321.8 ±  605.0 | Time: 827s
+  [Baseline seed=42] Iter  390/500 | Eval:   1242.2 ±  642.1 | Time: 848s
+  [Baseline seed=42] Iter  400/500 | Eval:   1331.5 ±  446.6 | Time: 870s
+  [Baseline seed=42] Iter  410/500 | Eval:   1326.8 ±  640.8 | Time: 892s
+  [Baseline seed=42] Iter  420/500 | Eval:   1431.0 ±  305.2 | Time: 914s
+  [Baseline seed=42] Iter  430/500 | Eval:   1373.7 ±  627.6 | Time: 935s
+  [Baseline seed=42] Iter  440/500 | Eval:   1456.1 ±  328.1 | Time: 956s
+  [Baseline seed=42] Iter  450/500 | Eval:   1359.7 ±  522.6 | Time: 978s
+  [Baseline seed=42] Iter  460/500 | Eval:   1436.4 ±  296.8 | Time: 1000s
+  [Baseline seed=42] Iter  470/500 | Eval:   1285.5 ±  493.1 | Time: 1024s
+  [Baseline seed=42] Iter  480/500 | Eval:   1437.9 ±   91.2 | Time: 1047s
+  [Baseline seed=42] Iter  490/500 | Eval:   1211.3 ±  415.8 | Time: 1071s
+  [Baseline seed=42] Iter  500/500 | Eval:   1245.6 ±  513.6 | Time: 1093s
+
+======================================================================
+BASELINE — Seed 123
+======================================================================
+  [Baseline seed=123] Iter    1/500 | Eval:     42.4 ±    2.8 | Time: 5s
+  [Baseline seed=123] Iter   10/500 | Eval:     26.0 ±    4.7 | Time: 24s
+  [Baseline seed=123] Iter   20/500 | Eval:      7.6 ±    4.3 | Time: 48s
+  [Baseline seed=123] Iter   30/500 | Eval:    -23.8 ±    8.2 | Time: 70s
+  [Baseline seed=123] Iter   40/500 | Eval:   -113.2 ±   12.9 | Time: 91s
+  [Baseline seed=123] Iter   50/500 | Eval:    -16.3 ±   30.1 | Time: 112s
+  [Baseline seed=123] Iter   60/500 | Eval:    -15.5 ±   25.8 | Time: 134s
+  [Baseline seed=123] Iter   70/500 | Eval:    112.9 ±   38.9 | Time: 155s
+  [Baseline seed=123] Iter   80/500 | Eval:    270.2 ±   72.7 | Time: 176s
+  [Baseline seed=123] Iter   90/500 | Eval:    406.0 ±   82.6 | Time: 198s
+  [Baseline seed=123] Iter  100/500 | Eval:    418.1 ±   53.1 | Time: 220s
+  [Baseline seed=123] Iter  110/500 | Eval:    485.4 ±   65.6 | Time: 242s
+  [Baseline seed=123] Iter  120/500 | Eval:    655.7 ±   59.9 | Time: 264s
+  [Baseline seed=123] Iter  130/500 | Eval:    627.1 ±   52.5 | Time: 286s
+  [Baseline seed=123] Iter  140/500 | Eval:    680.4 ±  117.9 | Time: 308s
+  [Baseline seed=123] Iter  150/500 | Eval:    767.6 ±   91.9 | Time: 330s
+  [Baseline seed=123] Iter  160/500 | Eval:    891.2 ±   45.8 | Time: 351s
+  [Baseline seed=123] Iter  170/500 | Eval:    930.5 ±   72.1 | Time: 373s
+  [Baseline seed=123] Iter  180/500 | Eval:    989.1 ±   80.2 | Time: 395s
+  [Baseline seed=123] Iter  190/500 | Eval:   1014.0 ±   45.7 | Time: 417s
+  [Baseline seed=123] Iter  200/500 | Eval:    956.0 ±   95.0 | Time: 440s
+  [Baseline seed=123] Iter  210/500 | Eval:    993.6 ±   82.5 | Time: 462s
+  [Baseline seed=123] Iter  220/500 | Eval:    969.6 ±   72.3 | Time: 484s
+  [Baseline seed=123] Iter  230/500 | Eval:    962.1 ±  197.6 | Time: 506s
+  [Baseline seed=123] Iter  240/500 | Eval:    923.6 ±  172.3 | Time: 527s
+  [Baseline seed=123] Iter  250/500 | Eval:    877.8 ±  326.1 | Time: 549s
+  [Baseline seed=123] Iter  260/500 | Eval:   1076.3 ±  194.1 | Time: 570s
+  [Baseline seed=123] Iter  270/500 | Eval:    735.1 ±  322.5 | Time: 591s
+  [Baseline seed=123] Iter  280/500 | Eval:   1006.2 ±  327.1 | Time: 613s
+  [Baseline seed=123] Iter  290/500 | Eval:   1055.5 ±  324.5 | Time: 635s
+  [Baseline seed=123] Iter  300/500 | Eval:    978.2 ±  274.9 | Time: 656s
+  [Baseline seed=123] Iter  310/500 | Eval:   1047.8 ±  294.6 | Time: 677s
+  [Baseline seed=123] Iter  320/500 | Eval:   1137.4 ±   82.2 | Time: 698s
+  [Baseline seed=123] Iter  330/500 | Eval:    894.5 ±  306.9 | Time: 720s
+  [Baseline seed=123] Iter  340/500 | Eval:    999.1 ±  357.1 | Time: 742s
+  [Baseline seed=123] Iter  350/500 | Eval:   1065.8 ±  273.6 | Time: 763s
+  [Baseline seed=123] Iter  360/500 | Eval:    813.6 ±  332.8 | Time: 785s
+  [Baseline seed=123] Iter  370/500 | Eval:   1012.5 ±  319.9 | Time: 806s
+  [Baseline seed=123] Iter  380/500 | Eval:   1023.4 ±  307.9 | Time: 828s
+  [Baseline seed=123] Iter  390/500 | Eval:   1087.2 ±  470.5 | Time: 850s
+  [Baseline seed=123] Iter  400/500 | Eval:   1313.0 ±  106.2 | Time: 871s
+  [Baseline seed=123] Iter  410/500 | Eval:   1226.7 ±  344.0 | Time: 892s
+  [Baseline seed=123] Iter  420/500 | Eval:   1253.6 ±  144.1 | Time: 913s
+  [Baseline seed=123] Iter  430/500 | Eval:   1103.7 ±  356.1 | Time: 935s
+  [Baseline seed=123] Iter  440/500 | Eval:   1256.4 ±   93.0 | Time: 956s
+  [Baseline seed=123] Iter  450/500 | Eval:   1282.1 ±  128.4 | Time: 979s
+  [Baseline seed=123] Iter  460/500 | Eval:   1158.1 ±  329.1 | Time: 1000s
+  [Baseline seed=123] Iter  470/500 | Eval:   1277.8 ±  121.3 | Time: 1022s
+  [Baseline seed=123] Iter  480/500 | Eval:   1377.4 ±   82.9 | Time: 1044s
+  [Baseline seed=123] Iter  490/500 | Eval:   1318.1 ±  117.7 | Time: 1068s
+  [Baseline seed=123] Iter  500/500 | Eval:   1202.6 ±  291.4 | Time: 1091s
+
+======================================================================
+BASELINE — Seed 456
+======================================================================
+  [Baseline seed=456] Iter    1/500 | Eval:   -149.2 ±    2.3 | Time: 5s
+  [Baseline seed=456] Iter   10/500 | Eval:    -38.5 ±    6.0 | Time: 25s
+  [Baseline seed=456] Iter   20/500 | Eval:     34.6 ±   17.4 | Time: 49s
+  [Baseline seed=456] Iter   30/500 | Eval:      6.5 ±    5.3 | Time: 71s
+  [Baseline seed=456] Iter   40/500 | Eval:    111.3 ±   12.4 | Time: 93s
+  [Baseline seed=456] Iter   50/500 | Eval:    -30.0 ±   13.5 | Time: 116s
+  [Baseline seed=456] Iter   60/500 | Eval:    359.6 ±  205.9 | Time: 138s
+  [Baseline seed=456] Iter   70/500 | Eval:    670.9 ±   34.6 | Time: 160s
+  [Baseline seed=456] Iter   80/500 | Eval:    708.4 ±   73.3 | Time: 182s
+  [Baseline seed=456] Iter   90/500 | Eval:    711.9 ±   43.7 | Time: 204s
+  [Baseline seed=456] Iter  100/500 | Eval:    770.6 ±   42.2 | Time: 227s
+  [Baseline seed=456] Iter  110/500 | Eval:    861.0 ±   31.9 | Time: 248s
+  [Baseline seed=456] Iter  120/500 | Eval:    905.0 ±   44.1 | Time: 270s
+  [Baseline seed=456] Iter  130/500 | Eval:    925.0 ±   34.9 | Time: 294s
+  [Baseline seed=456] Iter  140/500 | Eval:    932.5 ±   41.0 | Time: 317s
+  [Baseline seed=456] Iter  150/500 | Eval:    981.8 ±   51.9 | Time: 340s
+  [Baseline seed=456] Iter  160/500 | Eval:   1037.3 ±   42.9 | Time: 363s
+  [Baseline seed=456] Iter  170/500 | Eval:   1075.6 ±   35.7 | Time: 386s
+  [Baseline seed=456] Iter  180/500 | Eval:   1144.8 ±   27.0 | Time: 409s
+  [Baseline seed=456] Iter  190/500 | Eval:   1172.1 ±   26.7 | Time: 430s
+  [Baseline seed=456] Iter  200/500 | Eval:   1184.4 ±   23.4 | Time: 453s
+  [Baseline seed=456] Iter  210/500 | Eval:   1119.5 ±   43.2 | Time: 475s
+  [Baseline seed=456] Iter  220/500 | Eval:   1163.0 ±   31.8 | Time: 499s
+  [Baseline seed=456] Iter  230/500 | Eval:   1142.6 ±   45.8 | Time: 522s
+  [Baseline seed=456] Iter  240/500 | Eval:   1203.5 ±   26.5 | Time: 544s
+  [Baseline seed=456] Iter  250/500 | Eval:   1173.0 ±   31.8 | Time: 568s
+  [Baseline seed=456] Iter  260/500 | Eval:   1148.3 ±   51.9 | Time: 590s
+  [Baseline seed=456] Iter  270/500 | Eval:   1211.4 ±   41.1 | Time: 612s
+  [Baseline seed=456] Iter  280/500 | Eval:   1206.0 ±   51.2 | Time: 633s
+  [Baseline seed=456] Iter  290/500 | Eval:   1255.9 ±   29.3 | Time: 654s
+  [Baseline seed=456] Iter  300/500 | Eval:   1237.4 ±   30.2 | Time: 676s
+  [Baseline seed=456] Iter  310/500 | Eval:   1239.2 ±   25.4 | Time: 697s
+  [Baseline seed=456] Iter  320/500 | Eval:   1277.4 ±   23.9 | Time: 719s
+  [Baseline seed=456] Iter  330/500 | Eval:   1280.1 ±   36.0 | Time: 740s
+  [Baseline seed=456] Iter  340/500 | Eval:   1271.0 ±   25.5 | Time: 762s
+  [Baseline seed=456] Iter  350/500 | Eval:   1273.9 ±   25.3 | Time: 784s
+  [Baseline seed=456] Iter  360/500 | Eval:   1279.0 ±   23.9 | Time: 805s
+  [Baseline seed=456] Iter  370/500 | Eval:   1259.7 ±   32.4 | Time: 826s
+  [Baseline seed=456] Iter  380/500 | Eval:   1258.9 ±   31.3 | Time: 848s
+  [Baseline seed=456] Iter  390/500 | Eval:   1251.9 ±   38.7 | Time: 869s
+  [Baseline seed=456] Iter  400/500 | Eval:   1244.3 ±   48.4 | Time: 890s
+  [Baseline seed=456] Iter  410/500 | Eval:   1229.8 ±   37.0 | Time: 912s
+  [Baseline seed=456] Iter  420/500 | Eval:   1242.0 ±   35.9 | Time: 933s
+  [Baseline seed=456] Iter  430/500 | Eval:   1273.1 ±   44.9 | Time: 954s
+  [Baseline seed=456] Iter  440/500 | Eval:   1285.7 ±   39.7 | Time: 976s
+  [Baseline seed=456] Iter  450/500 | Eval:   1301.3 ±   49.0 | Time: 997s
+  [Baseline seed=456] Iter  460/500 | Eval:   1311.5 ±   47.6 | Time: 1018s
+  [Baseline seed=456] Iter  470/500 | Eval:   1344.8 ±   29.3 | Time: 1039s
+  [Baseline seed=456] Iter  480/500 | Eval:   1345.1 ±   64.4 | Time: 1060s
+  [Baseline seed=456] Iter  490/500 | Eval:   1327.4 ±   49.0 | Time: 1082s
+  [Baseline seed=456] Iter  500/500 | Eval:   1373.0 ±   26.0 | Time: 1103s
+
+======================================================================
+PbRL-v2 — Seed 42
+======================================================================
+  [PbRL-v2 seed=42] Iter    1/500 [WARMUP] | Eval:     42.9 ±    0.8 | Agreement:  40.0% | Corr: 0.342 | Time: 5s
+  [PbRL-v2 seed=42] Iter   10/500 [WARMUP] | Eval:    600.4 ±   38.8 | Agreement:  49.0% | Corr: 0.281 | Time: 25s
+  [PbRL-v2 seed=42] Iter   20/500 [WARMUP] | Eval:    359.7 ±  282.2 | Agreement:  74.0% | Corr: 0.545 | Time: 48s
+  [PbRL-v2 seed=42] Iter   30/500 [WARMUP] | Eval:    212.4 ±   23.2 | Agreement:  81.0% | Corr: 0.724 | Time: 71s
+  [PbRL-v2 seed=42] Iter   40/500 [WARMUP] | Eval:    -17.5 ±   13.1 | Agreement:  86.0% | Corr: 0.823 | Time: 94s
+  [PbRL-v2 seed=42] Iter   50/500 [WARMUP] | Eval:     31.5 ±   28.6 | Agreement:  87.0% | Corr: 0.922 | Time: 121s
+  [PbRL-v2 seed=42] Iter   60/500 [LEARNED] | Eval:    140.7 ±   52.5 | Agreement:  94.0% | Corr: 0.966 | Time: 147s
+  [PbRL-v2 seed=42] Iter   70/500 [LEARNED] | Eval:    156.2 ±   26.3 | Agreement:  94.0% | Corr: 0.989 | Time: 173s
+  [PbRL-v2 seed=42] Iter   80/500 [LEARNED] | Eval:    298.9 ±   22.4 | Agreement:  95.0% | Corr: 0.994 | Time: 200s
+  [PbRL-v2 seed=42] Iter   90/500 [LEARNED] | Eval:    295.8 ±   44.9 | Agreement:  99.0% | Corr: 0.996 | Time: 227s
+  [PbRL-v2 seed=42] Iter  100/500 [LEARNED] | Eval:    413.4 ±   35.3 | Agreement:  99.0% | Corr: 0.996 | Time: 254s
+  [PbRL-v2 seed=42] Iter  110/500 [LEARNED] | Eval:    433.2 ±   40.3 | Agreement:  97.0% | Corr: 0.997 | Time: 280s
+  [PbRL-v2 seed=42] Iter  120/500 [LEARNED] | Eval:    417.0 ±   85.1 | Agreement:  99.0% | Corr: 0.999 | Time: 306s
+  [PbRL-v2 seed=42] Iter  130/500 [LEARNED] | Eval:    432.6 ±   32.9 | Agreement:  97.0% | Corr: 0.997 | Time: 333s
+  [PbRL-v2 seed=42] Iter  140/500 [LEARNED] | Eval:    404.4 ±   39.4 | Agreement:  97.0% | Corr: 0.999 | Time: 360s
+  [PbRL-v2 seed=42] Iter  150/500 [LEARNED] | Eval:    305.1 ±   48.5 | Agreement:  98.0% | Corr: 0.999 | Time: 387s
+  [PbRL-v2 seed=42] Iter  160/500 [LEARNED] | Eval:    279.4 ±   73.5 | Agreement:  99.0% | Corr: 0.993 | Time: 414s
+  [PbRL-v2 seed=42] Iter  170/500 [LEARNED] | Eval:    309.4 ±   54.7 | Agreement:  96.0% | Corr: 0.999 | Time: 442s
+  [PbRL-v2 seed=42] Iter  180/500 [LEARNED] | Eval:    304.9 ±   85.4 | Agreement:  99.0% | Corr: 0.993 | Time: 470s
+  [PbRL-v2 seed=42] Iter  190/500 [LEARNED] | Eval:    330.6 ±   77.9 | Agreement:  96.0% | Corr: 0.991 | Time: 497s
+  [PbRL-v2 seed=42] Iter  200/500 [LEARNED] | Eval:    238.5 ±   50.8 | Agreement:  92.0% | Corr: 0.984 | Time: 524s
+  [PbRL-v2 seed=42] Iter  210/500 [LEARNED] | Eval:     56.5 ±   68.8 | Agreement:  97.0% | Corr: 0.999 | Time: 549s
+  [PbRL-v2 seed=42] Iter  220/500 [LEARNED] | Eval:      2.5 ±   58.3 | Agreement:  95.0% | Corr: 0.995 | Time: 575s
+  [PbRL-v2 seed=42] Iter  230/500 [LEARNED] | Eval:   -222.8 ±   73.6 | Agreement:  97.0% | Corr: 0.998 | Time: 601s
+  [PbRL-v2 seed=42] Iter  240/500 [LEARNED] | Eval:   -486.4 ±  126.0 | Agreement:  95.0% | Corr: 0.997 | Time: 627s
+  [PbRL-v2 seed=42] Iter  250/500 [LEARNED] | Eval:   -203.1 ±   84.5 | Agreement:  99.0% | Corr: 0.998 | Time: 652s
+  [PbRL-v2 seed=42] Iter  260/500 [LEARNED] | Eval:   -173.9 ±   79.4 | Agreement:  97.0% | Corr: 0.996 | Time: 681s
+  [PbRL-v2 seed=42] Iter  270/500 [LEARNED] | Eval:   -248.7 ±   99.4 | Agreement:  96.0% | Corr: 0.999 | Time: 708s
+  [PbRL-v2 seed=42] Iter  280/500 [LEARNED] | Eval:   -210.3 ±   68.7 | Agreement:  95.0% | Corr: 0.992 | Time: 735s
+  [PbRL-v2 seed=42] Iter  290/500 [LEARNED] | Eval:   -139.9 ±   71.8 | Agreement:  92.0% | Corr: 0.978 | Time: 761s
+  [PbRL-v2 seed=42] Iter  300/500 [LEARNED] | Eval:   -197.0 ±   87.1 | Agreement:  92.0% | Corr: 0.957 | Time: 788s
+  [PbRL-v2 seed=42] Iter  310/500 [LEARNED] | Eval:     34.4 ±   56.6 | Agreement:  94.0% | Corr: 0.992 | Time: 816s
+  [PbRL-v2 seed=42] Iter  320/500 [LEARNED] | Eval:     -6.3 ±   39.4 | Agreement:  98.0% | Corr: 0.997 | Time: 844s
+  [PbRL-v2 seed=42] Iter  330/500 [LEARNED] | Eval:   -427.1 ±   40.9 | Agreement:  92.0% | Corr: 0.976 | Time: 870s
+  [PbRL-v2 seed=42] Iter  340/500 [LEARNED] | Eval:   -324.9 ±   57.5 | Agreement:  99.0% | Corr: 0.998 | Time: 896s
+  [PbRL-v2 seed=42] Iter  350/500 [LEARNED] | Eval:   -172.8 ±   55.0 | Agreement:  97.0% | Corr: 0.992 | Time: 923s
+  [PbRL-v2 seed=42] Iter  360/500 [LEARNED] | Eval:    165.6 ±   54.8 | Agreement:  94.0% | Corr: 0.992 | Time: 950s
+  [PbRL-v2 seed=42] Iter  370/500 [LEARNED] | Eval:    255.0 ±   31.1 | Agreement:  97.0% | Corr: 0.996 | Time: 976s
+  [PbRL-v2 seed=42] Iter  380/500 [LEARNED] | Eval:    208.9 ±   59.8 | Agreement:  98.0% | Corr: 0.996 | Time: 1003s
+  [PbRL-v2 seed=42] Iter  390/500 [LEARNED] | Eval:    167.4 ±   53.1 | Agreement:  94.0% | Corr: 0.997 | Time: 1028s
+  [PbRL-v2 seed=42] Iter  400/500 [LEARNED] | Eval:     58.5 ±   32.8 | Agreement:  98.0% | Corr: 0.989 | Time: 1054s
+  [PbRL-v2 seed=42] Iter  410/500 [LEARNED] | Eval:     37.8 ±   75.8 | Agreement:  95.0% | Corr: 0.997 | Time: 1081s
+  [PbRL-v2 seed=42] Iter  420/500 [LEARNED] | Eval:    -62.6 ±   26.1 | Agreement:  99.0% | Corr: 0.999 | Time: 1106s
+  [PbRL-v2 seed=42] Iter  430/500 [LEARNED] | Eval:   -170.0 ±   28.5 | Agreement:  95.0% | Corr: 0.996 | Time: 1132s
+  [PbRL-v2 seed=42] Iter  440/500 [LEARNED] | Eval:   -150.4 ±   29.4 | Agreement:  99.0% | Corr: 1.000 | Time: 1157s
+  [PbRL-v2 seed=42] Iter  450/500 [LEARNED] | Eval:   -259.9 ±   24.2 | Agreement:  98.0% | Corr: 0.998 | Time: 1183s
+  [PbRL-v2 seed=42] Iter  460/500 [LEARNED] | Eval:   -406.3 ±  188.2 | Agreement:  98.0% | Corr: 0.998 | Time: 1208s
+  [PbRL-v2 seed=42] Iter  470/500 [LEARNED] | Eval:   -343.3 ±   23.4 | Agreement:  98.0% | Corr: 0.999 | Time: 1234s
+  [PbRL-v2 seed=42] Iter  480/500 [LEARNED] | Eval:   -362.3 ±   21.4 | Agreement:  98.0% | Corr: 0.999 | Time: 1259s
+  [PbRL-v2 seed=42] Iter  490/500 [LEARNED] | Eval:   -438.2 ±   23.0 | Agreement:  98.0% | Corr: 0.998 | Time: 1285s
+  [PbRL-v2 seed=42] Iter  500/500 [LEARNED] | Eval:   -415.3 ±   34.3 | Agreement:  98.0% | Corr: 0.999 | Time: 1311s
+
+======================================================================
+PbRL-v2 — Seed 123
+======================================================================
+  [PbRL-v2 seed=123] Iter    1/500 [WARMUP] | Eval:     39.3 ±    2.3 | Agreement:  30.0% | Corr: 0.404 | Time: 5s
+  [PbRL-v2 seed=123] Iter   10/500 [WARMUP] | Eval:     50.1 ±    1.8 | Agreement:  46.0% | Corr: 0.009 | Time: 27s
+  [PbRL-v2 seed=123] Iter   20/500 [WARMUP] | Eval:     11.9 ±   14.0 | Agreement:  57.0% | Corr: 0.398 | Time: 51s
+  [PbRL-v2 seed=123] Iter   30/500 [WARMUP] | Eval:     -0.8 ±    6.5 | Agreement:  80.0% | Corr: 0.703 | Time: 73s
+  [PbRL-v2 seed=123] Iter   40/500 [WARMUP] | Eval:      1.4 ±    3.0 | Agreement:  78.0% | Corr: 0.696 | Time: 96s
+  [PbRL-v2 seed=123] Iter   50/500 [WARMUP] | Eval:     59.0 ±   10.5 | Agreement:  82.0% | Corr: 0.828 | Time: 119s
+  [PbRL-v2 seed=123] Iter   60/500 [LEARNED] | Eval:    106.1 ±    4.6 | Agreement:  96.0% | Corr: 0.981 | Time: 145s
+  [PbRL-v2 seed=123] Iter   70/500 [LEARNED] | Eval:     83.4 ±   14.4 | Agreement:  94.0% | Corr: 0.968 | Time: 170s
+  [PbRL-v2 seed=123] Iter   80/500 [LEARNED] | Eval:    328.6 ±   22.8 | Agreement:  94.0% | Corr: 0.992 | Time: 196s
+  [PbRL-v2 seed=123] Iter   90/500 [LEARNED] | Eval:    546.9 ±   25.5 | Agreement:  96.0% | Corr: 0.996 | Time: 221s
+  [PbRL-v2 seed=123] Iter  100/500 [LEARNED] | Eval:    697.7 ±   35.9 | Agreement:  97.0% | Corr: 0.981 | Time: 247s
+  [PbRL-v2 seed=123] Iter  110/500 [LEARNED] | Eval:    672.6 ±   19.2 | Agreement:  97.0% | Corr: 0.997 | Time: 272s
+  [PbRL-v2 seed=123] Iter  120/500 [LEARNED] | Eval:    654.6 ±   30.7 | Agreement:  97.0% | Corr: 0.998 | Time: 298s
+  [PbRL-v2 seed=123] Iter  130/500 [LEARNED] | Eval:    670.1 ±   28.7 | Agreement:  96.0% | Corr: 0.998 | Time: 324s
+  [PbRL-v2 seed=123] Iter  140/500 [LEARNED] | Eval:    802.3 ±   54.6 | Agreement: 100.0% | Corr: 0.999 | Time: 350s
+  [PbRL-v2 seed=123] Iter  150/500 [LEARNED] | Eval:    748.0 ±   61.1 | Agreement:  94.0% | Corr: 0.994 | Time: 376s
+  [PbRL-v2 seed=123] Iter  160/500 [LEARNED] | Eval:    869.6 ±   46.3 | Agreement:  97.0% | Corr: 0.994 | Time: 403s
+  [PbRL-v2 seed=123] Iter  170/500 [LEARNED] | Eval:    785.1 ±   59.0 | Agreement: 100.0% | Corr: 0.998 | Time: 428s
+  [PbRL-v2 seed=123] Iter  180/500 [LEARNED] | Eval:    881.8 ±   56.4 | Agreement:  98.0% | Corr: 0.998 | Time: 455s
+  [PbRL-v2 seed=123] Iter  190/500 [LEARNED] | Eval:    749.4 ±   48.3 | Agreement:  97.0% | Corr: 0.999 | Time: 481s
+  [PbRL-v2 seed=123] Iter  200/500 [LEARNED] | Eval:    709.7 ±   39.9 | Agreement:  96.0% | Corr: 0.999 | Time: 506s
+  [PbRL-v2 seed=123] Iter  210/500 [LEARNED] | Eval:    874.5 ±   49.7 | Agreement:  89.0% | Corr: 0.996 | Time: 532s
+  [PbRL-v2 seed=123] Iter  220/500 [LEARNED] | Eval:   1145.6 ±   58.7 | Agreement:  97.0% | Corr: 0.998 | Time: 558s
+  [PbRL-v2 seed=123] Iter  230/500 [LEARNED] | Eval:    868.3 ±  540.6 | Agreement:  98.0% | Corr: 0.996 | Time: 583s
+  [PbRL-v2 seed=123] Iter  240/500 [LEARNED] | Eval:   1329.6 ±   86.4 | Agreement:  99.0% | Corr: 0.999 | Time: 609s
+  [PbRL-v2 seed=123] Iter  250/500 [LEARNED] | Eval:   1229.6 ±   69.0 | Agreement:  97.0% | Corr: 0.996 | Time: 635s
+  [PbRL-v2 seed=123] Iter  260/500 [LEARNED] | Eval:    317.5 ±  697.3 | Agreement:  99.0% | Corr: 0.999 | Time: 660s
+  [PbRL-v2 seed=123] Iter  270/500 [LEARNED] | Eval:    483.3 ±  744.5 | Agreement:  99.0% | Corr: 0.999 | Time: 686s
+  [PbRL-v2 seed=123] Iter  280/500 [LEARNED] | Eval:    834.9 ±  619.8 | Agreement:  97.0% | Corr: 0.999 | Time: 712s
+  [PbRL-v2 seed=123] Iter  290/500 [LEARNED] | Eval:   1028.5 ±  602.4 | Agreement:  99.0% | Corr: 1.000 | Time: 738s
+  [PbRL-v2 seed=123] Iter  300/500 [LEARNED] | Eval:    560.3 ±  759.7 | Agreement:  96.0% | Corr: 0.999 | Time: 764s
+  [PbRL-v2 seed=123] Iter  310/500 [LEARNED] | Eval:   1313.6 ±  109.2 | Agreement:  95.0% | Corr: 0.996 | Time: 790s
+  [PbRL-v2 seed=123] Iter  320/500 [LEARNED] | Eval:    943.0 ±  773.7 | Agreement:  94.0% | Corr: 0.996 | Time: 815s
+  [PbRL-v2 seed=123] Iter  330/500 [LEARNED] | Eval:   1081.8 ±  252.7 | Agreement:  98.0% | Corr: 0.998 | Time: 840s
+  [PbRL-v2 seed=123] Iter  340/500 [LEARNED] | Eval:   1172.3 ±  132.1 | Agreement:  99.0% | Corr: 0.999 | Time: 866s
+  [PbRL-v2 seed=123] Iter  350/500 [LEARNED] | Eval:   1030.5 ±   44.3 | Agreement:  99.0% | Corr: 0.998 | Time: 891s
+  [PbRL-v2 seed=123] Iter  360/500 [LEARNED] | Eval:    927.8 ±  643.0 | Agreement:  96.0% | Corr: 0.995 | Time: 917s
+  [PbRL-v2 seed=123] Iter  370/500 [LEARNED] | Eval:    470.7 ±  783.7 | Agreement:  98.0% | Corr: 0.999 | Time: 943s
+  [PbRL-v2 seed=123] Iter  380/500 [LEARNED] | Eval:    832.7 ±  651.2 | Agreement:  95.0% | Corr: 0.998 | Time: 969s
+  [PbRL-v2 seed=123] Iter  390/500 [LEARNED] | Eval:   1154.0 ±  129.0 | Agreement:  99.0% | Corr: 1.000 | Time: 995s
+  [PbRL-v2 seed=123] Iter  400/500 [LEARNED] | Eval:    927.3 ±  846.8 | Agreement: 100.0% | Corr: 1.000 | Time: 1022s
+  [PbRL-v2 seed=123] Iter  410/500 [LEARNED] | Eval:   1323.7 ±   82.0 | Agreement:  97.0% | Corr: 1.000 | Time: 1049s
+  [PbRL-v2 seed=123] Iter  420/500 [LEARNED] | Eval:   1068.0 ±  352.1 | Agreement:  98.0% | Corr: 0.999 | Time: 1076s
+  [PbRL-v2 seed=123] Iter  430/500 [LEARNED] | Eval:   1200.3 ±   44.9 | Agreement:  99.0% | Corr: 0.998 | Time: 1102s
+  [PbRL-v2 seed=123] Iter  440/500 [LEARNED] | Eval:   1321.5 ±   83.1 | Agreement:  97.0% | Corr: 0.999 | Time: 1127s
+  [PbRL-v2 seed=123] Iter  450/500 [LEARNED] | Eval:   1137.0 ±  314.9 | Agreement:  98.0% | Corr: 0.999 | Time: 1153s
+  [PbRL-v2 seed=123] Iter  460/500 [LEARNED] | Eval:   1289.0 ±   74.0 | Agreement: 100.0% | Corr: 1.000 | Time: 1179s
+  [PbRL-v2 seed=123] Iter  470/500 [LEARNED] | Eval:   1112.8 ±  101.2 | Agreement:  97.0% | Corr: 0.999 | Time: 1205s
+  [PbRL-v2 seed=123] Iter  480/500 [LEARNED] | Eval:   1188.9 ±   77.1 | Agreement:  96.0% | Corr: 0.998 | Time: 1231s
+  [PbRL-v2 seed=123] Iter  490/500 [LEARNED] | Eval:   1329.6 ±   69.9 | Agreement:  99.0% | Corr: 0.999 | Time: 1257s
+  [PbRL-v2 seed=123] Iter  500/500 [LEARNED] | Eval:   1245.2 ±   74.7 | Agreement: 100.0% | Corr: 1.000 | Time: 1282s
+
+======================================================================
+PbRL-v2 — Seed 456
+======================================================================
+  [PbRL-v2 seed=456] Iter    1/500 [WARMUP] | Eval:   -300.9 ±    1.4 | Agreement:  60.0% | Corr: -0.017 | Time: 5s
+  [PbRL-v2 seed=456] Iter   10/500 [WARMUP] | Eval:    195.1 ±    1.4 | Agreement:  60.0% | Corr: 0.462 | Time: 25s
+  [PbRL-v2 seed=456] Iter   20/500 [WARMUP] | Eval:    373.6 ±  267.9 | Agreement:  60.0% | Corr: 0.664 | Time: 48s
+  [PbRL-v2 seed=456] Iter   30/500 [WARMUP] | Eval:     62.9 ±   66.0 | Agreement:  70.0% | Corr: 0.729 | Time: 71s
+  [PbRL-v2 seed=456] Iter   40/500 [WARMUP] | Eval:    162.6 ±   46.7 | Agreement:  80.0% | Corr: 0.776 | Time: 94s
+  [PbRL-v2 seed=456] Iter   50/500 [WARMUP] | Eval:   -115.2 ±    9.4 | Agreement:  81.0% | Corr: 0.855 | Time: 118s
+  [PbRL-v2 seed=456] Iter   60/500 [LEARNED] | Eval:    -18.3 ±    6.1 | Agreement:  91.0% | Corr: 0.980 | Time: 145s
+  [PbRL-v2 seed=456] Iter   70/500 [LEARNED] | Eval:    137.8 ±    4.1 | Agreement:  91.0% | Corr: 0.964 | Time: 170s
+  [PbRL-v2 seed=456] Iter   80/500 [LEARNED] | Eval:   -486.5 ±  420.3 | Agreement:  88.0% | Corr: 0.923 | Time: 196s
+  [PbRL-v2 seed=456] Iter   90/500 [LEARNED] | Eval:     17.8 ±  341.2 | Agreement:  90.0% | Corr: 0.990 | Time: 222s
+  [PbRL-v2 seed=456] Iter  100/500 [LEARNED] | Eval:    410.3 ±   49.7 | Agreement:  98.0% | Corr: 0.989 | Time: 248s
+  [PbRL-v2 seed=456] Iter  110/500 [LEARNED] | Eval:    236.4 ±   37.7 | Agreement:  96.0% | Corr: 0.993 | Time: 274s
+  [PbRL-v2 seed=456] Iter  120/500 [LEARNED] | Eval:    308.8 ±   28.5 | Agreement:  94.0% | Corr: 0.994 | Time: 299s
+  [PbRL-v2 seed=456] Iter  130/500 [LEARNED] | Eval:     87.8 ±   44.4 | Agreement:  90.0% | Corr: 0.992 | Time: 327s
+  [PbRL-v2 seed=456] Iter  140/500 [LEARNED] | Eval:   -427.1 ±  198.5 | Agreement:  64.0% | Corr: 0.787 | Time: 354s
+  [PbRL-v2 seed=456] Iter  150/500 [LEARNED] | Eval:   -308.6 ±    2.8 | Agreement:  89.0% | Corr: 0.974 | Time: 382s
+  [PbRL-v2 seed=456] Iter  160/500 [LEARNED] | Eval:   -265.2 ±    6.2 | Agreement:  79.0% | Corr: 0.927 | Time: 408s
+  [PbRL-v2 seed=456] Iter  170/500 [LEARNED] | Eval:   -321.0 ±   11.5 | Agreement:  91.0% | Corr: 0.986 | Time: 434s
+  [PbRL-v2 seed=456] Iter  180/500 [LEARNED] | Eval:   -282.8 ±   25.0 | Agreement:  75.0% | Corr: 0.931 | Time: 462s
+  [PbRL-v2 seed=456] Iter  190/500 [LEARNED] | Eval:   -330.8 ±    4.7 | Agreement:  88.0% | Corr: 0.907 | Time: 489s
+  [PbRL-v2 seed=456] Iter  200/500 [LEARNED] | Eval:   -451.6 ±  318.8 | Agreement:  94.0% | Corr: 0.998 | Time: 516s
+  [PbRL-v2 seed=456] Iter  210/500 [LEARNED] | Eval:   -529.7 ±  288.7 | Agreement:  95.0% | Corr: 0.997 | Time: 543s
+  [PbRL-v2 seed=456] Iter  220/500 [LEARNED] | Eval:   -693.2 ±  479.1 | Agreement:  90.0% | Corr: 0.998 | Time: 570s
+  [PbRL-v2 seed=456] Iter  230/500 [LEARNED] | Eval:   -806.2 ±  668.2 | Agreement:  75.0% | Corr: 0.984 | Time: 598s
+  [PbRL-v2 seed=456] Iter  240/500 [LEARNED] | Eval:   -663.3 ±  395.2 | Agreement:  90.0% | Corr: 0.998 | Time: 626s
+  [PbRL-v2 seed=456] Iter  250/500 [LEARNED] | Eval:   -655.6 ±    3.6 | Agreement:  91.0% | Corr: 0.996 | Time: 653s
+  [PbRL-v2 seed=456] Iter  260/500 [LEARNED] | Eval:   -745.0 ±  383.6 | Agreement:  87.0% | Corr: 0.999 | Time: 681s
+  [PbRL-v2 seed=456] Iter  270/500 [LEARNED] | Eval:   -729.5 ±    3.7 | Agreement:  87.0% | Corr: 0.998 | Time: 708s
+  [PbRL-v2 seed=456] Iter  280/500 [LEARNED] | Eval:   -814.7 ±  298.5 | Agreement:  98.0% | Corr: 0.999 | Time: 736s
+  [PbRL-v2 seed=456] Iter  290/500 [LEARNED] | Eval:   -896.8 ±  291.9 | Agreement:  96.0% | Corr: 0.999 | Time: 764s
+  [PbRL-v2 seed=456] Iter  300/500 [LEARNED] | Eval:   -941.2 ±  420.2 | Agreement:  95.0% | Corr: 0.999 | Time: 791s
+  [PbRL-v2 seed=456] Iter  310/500 [LEARNED] | Eval:   -929.2 ±  464.4 | Agreement:  91.0% | Corr: 0.999 | Time: 819s
+  [PbRL-v2 seed=456] Iter  320/500 [LEARNED] | Eval:   -695.0 ±    4.9 | Agreement:  90.0% | Corr: 0.998 | Time: 846s
+  [PbRL-v2 seed=456] Iter  330/500 [LEARNED] | Eval:   -658.8 ±  102.6 | Agreement:  87.0% | Corr: 0.991 | Time: 874s
+  [PbRL-v2 seed=456] Iter  340/500 [LEARNED] | Eval:   -641.3 ±  125.8 | Agreement:  97.0% | Corr: 1.000 | Time: 901s
+  [PbRL-v2 seed=456] Iter  350/500 [LEARNED] | Eval:   -618.9 ±  169.2 | Agreement:  97.0% | Corr: 1.000 | Time: 928s
+  [PbRL-v2 seed=456] Iter  360/500 [LEARNED] | Eval:   -639.5 ±   60.9 | Agreement:  94.0% | Corr: 0.998 | Time: 954s
+  [PbRL-v2 seed=456] Iter  370/500 [LEARNED] | Eval:   -709.5 ±  101.6 | Agreement:  84.0% | Corr: 0.992 | Time: 981s
+  [PbRL-v2 seed=456] Iter  380/500 [LEARNED] | Eval:   -809.1 ±   80.7 | Agreement:  88.0% | Corr: 0.998 | Time: 1008s
+  [PbRL-v2 seed=456] Iter  390/500 [LEARNED] | Eval:   -852.8 ±   19.1 | Agreement:  90.0% | Corr: 0.997 | Time: 1035s
+  [PbRL-v2 seed=456] Iter  400/500 [LEARNED] | Eval:  -1128.9 ±  411.4 | Agreement:  98.0% | Corr: 1.000 | Time: 1061s
+  [PbRL-v2 seed=456] Iter  410/500 [LEARNED] | Eval:   -878.3 ±   13.1 | Agreement:  95.0% | Corr: 0.999 | Time: 1087s
+  [PbRL-v2 seed=456] Iter  420/500 [LEARNED] | Eval:   -793.2 ±    4.7 | Agreement:  93.0% | Corr: 0.998 | Time: 1113s
+  [PbRL-v2 seed=456] Iter  430/500 [LEARNED] | Eval:   -876.5 ±   20.7 | Agreement:  90.0% | Corr: 0.997 | Time: 1139s
+  [PbRL-v2 seed=456] Iter  440/500 [LEARNED] | Eval:   -883.3 ±  219.5 | Agreement:  88.0% | Corr: 1.000 | Time: 1165s
+  [PbRL-v2 seed=456] Iter  450/500 [LEARNED] | Eval:   -914.9 ±   71.2 | Agreement:  95.0% | Corr: 1.000 | Time: 1191s
+  [PbRL-v2 seed=456] Iter  460/500 [LEARNED] | Eval:   -977.8 ±    2.7 | Agreement:  95.0% | Corr: 0.998 | Time: 1218s
+  [PbRL-v2 seed=456] Iter  470/500 [LEARNED] | Eval:  -1052.2 ±    7.3 | Agreement:  95.0% | Corr: 0.998 | Time: 1244s
+  [PbRL-v2 seed=456] Iter  480/500 [LEARNED] | Eval:  -1042.1 ±   29.2 | Agreement:  91.0% | Corr: 0.998 | Time: 1270s
+  [PbRL-v2 seed=456] Iter  490/500 [LEARNED] | Eval:  -1000.5 ±   17.9 | Agreement:  91.0% | Corr: 0.997 | Time: 1297s
+  [PbRL-v2 seed=456] Iter  500/500 [LEARNED] | Eval:  -1124.6 ±  153.5 | Agreement:  89.0% | Corr: 0.995 | Time: 1323s
+
+======================================================================
+ALL EXPERIMENTS COMPLETE — Total time: 120.1 minutes
+Saved: v2_experiment_results.json
+======================================================================

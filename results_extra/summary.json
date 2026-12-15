@@ -1,0 +1,74 @@
+{
+  "A_seed2024": {
+    "late_return": 1253.1369593286026,
+    "late_agreement": 98.57142857142857,
+    "late_correlation": 0.9371480972527348,
+    "final_iteration": 300
+  },
+  "A_seed7": {
+    "late_return": 1122.039890509069,
+    "late_agreement": 95.0,
+    "late_correlation": 0.9298125914525792,
+    "final_iteration": 300
+  },
+  "B_seed2024": {
+    "late_return": 1071.0219569263156,
+    "late_agreement": 99.28571428571429,
+    "late_correlation": 0.8698785451340442,
+    "final_iteration": 300
+  },
+  "B_seed7": {
+    "late_return": 830.8716412516912,
+    "late_agreement": 94.28571428571429,
+    "late_correlation": 0.8468572062089448,
+    "final_iteration": 300
+  },
+  "E_seed2024": {
+    "late_return": 970.8793111531415,
+    "late_agreement": 95.0,
+    "late_correlation": 0.8251687165640574,
+    "final_iteration": 300
+  },
+  "E_seed7": {
+    "late_return": 1074.9008073529044,
+    "late_agreement": 96.42857142857143,
+    "late_correlation": 0.815172923087188,
+    "final_iteration": 300
+  },
+  "F_seed2024": {
+    "late_return": 1024.5426671630428,
+    "late_agreement": 97.14285714285714,
+    "late_correlation": 0.6946028571315964,
+    "final_iteration": 300
+  },
+  "F_seed7": {
+    "late_return": 912.5046930079616,
+    "late_agreement": 96.42857142857143,
+    "late_correlation": 0.9036952356899141,
+    "final_iteration": 300
+  },
+  "N_seed2024": {
+    "late_return": 861.9164153244766,
+    "late_agreement": 95.0,
+    "late_correlation": 0.8676614697619591,
+    "final_iteration": 300
+  },
+  "N_seed7": {
+    "late_return": 1112.3133925156176,
+    "late_agreement": 97.85714285714286,
+    "late_correlation": 0.8681809526832746,
+    "final_iteration": 300
+  },
+  "O_seed2024": {
+    "late_return": 1177.4332596357392,
+    "late_agreement": 100.0,
+    "late_correlation": 1.0,
+    "final_iteration": 300
+  },
+  "O_seed7": {
+    "late_return": 1078.9831022580802,
+    "late_agreement": 100.0,
+    "late_correlation": 1.0,
+    "final_iteration": 300
+  }
+}

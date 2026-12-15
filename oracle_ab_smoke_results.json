@@ -1,0 +1,128 @@
+{
+  "squashed_42": {
+    "condition": "O",
+    "seed": 42,
+    "env_name": "HalfCheetah-v4",
+    "total_iterations": 5,
+    "rollout_steps": 2048,
+    "fifo_capacity": 2000,
+    "active_query": false,
+    "uncertainty_beta": 0.0,
+    "value_clipping": false,
+    "artifact_dir": "oracle_ab_smoke_artifacts/squashed",
+    "squash_actions": true,
+    "iteration": [
+      1,
+      5
+    ],
+    "eval_mean": [
+      -0.6506441947499706,
+      -2.5047685111340696
+    ],
+    "eval_std": [
+      0.4598822563471908,
+      0.6340934196090723
+    ],
+    "policy_loss": [
+      -0.020699886640068145,
+      -0.03059020886430517
+    ],
+    "value_loss": [
+      50.27428758740425,
+      39.926518875360486
+    ],
+    "oracle_agreement": [
+      100.0,
+      100.0
+    ],
+    "reward_correlation": [
+      1.0,
+      1.0
+    ],
+    "reward_model_loss": [
+      0.0,
+      0.0
+    ],
+    "ensemble_disagreement": [
+      0.0,
+      0.0
+    ],
+    "num_preferences": [
+      0,
+      0
+    ],
+    "reward_mean": [
+      -0.2764788866043091,
+      -0.3304506242275238
+    ],
+    "reward_std": [
+      0.7043508291244507,
+      0.7167659997940063
+    ],
+    "final_return": -2.5047685111340696,
+    "final_std": 0.6340934196090723
+  },
+  "gaussian_42": {
+    "condition": "O",
+    "seed": 42,
+    "env_name": "HalfCheetah-v4",
+    "total_iterations": 5,
+    "rollout_steps": 2048,
+    "fifo_capacity": 2000,
+    "active_query": false,
+    "uncertainty_beta": 0.0,
+    "value_clipping": false,
+    "artifact_dir": "oracle_ab_smoke_artifacts/gaussian",
+    "squash_actions": false,
+    "iteration": [
+      1,
+      5
+    ],
+    "eval_mean": [
+      -0.6391332392447572,
+      -1.1606567120436764
+    ],
+    "eval_std": [
+      0.49385454593763617,
+      0.6416706067359215
+    ],
+    "policy_loss": [
+      -0.025589677243260667,
+      -0.032176241466368084
+    ],
+    "value_loss": [
+      60.29636036157608,
+      21.54553502202034
+    ],
+    "oracle_agreement": [
+      100.0,
+      100.0
+    ],
+    "reward_correlation": [
+      1.0,
+      1.0
+    ],
+    "reward_model_loss": [
+      0.0,
+      0.0
+    ],
+    "ensemble_disagreement": [
+      0.0,
+      0.0
+    ],
+    "num_preferences": [
+      0,
+      0
+    ],
+    "reward_mean": [
+      -0.40086668729782104,
+      -0.37228065729141235
+    ],
+    "reward_std": [
+      0.7054456472396851,
+      0.713215172290802
+    ],
+    "final_return": -1.1606567120436764,
+    "final_std": 0.6416706067359215
+  }
+}

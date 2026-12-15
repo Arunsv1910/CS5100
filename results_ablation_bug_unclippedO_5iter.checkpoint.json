@@ -1,0 +1,439 @@
+{
+  "settings": {
+    "iterations": 5,
+    "seeds": [
+      42,
+      123,
+      456
+    ],
+    "jobs": {
+      "B_bug": {
+        "condition": "B",
+        "reproduce_oracle_bug": true,
+        "clip_actions": true
+      },
+      "O_unclipped": {
+        "condition": "O",
+        "reproduce_oracle_bug": false,
+        "clip_actions": false
+      }
+    },
+    "eval_interval": 10,
+    "eval_episodes": 10,
+    "squash_actions": false
+  },
+  "results": {
+    "B_bug": {
+      "42": {
+        "condition": "B",
+        "seed": 42,
+        "env_name": "HalfCheetah-v4",
+        "total_iterations": 5,
+        "rollout_steps": 2048,
+        "fifo_capacity": 2000,
+        "active_query": false,
+        "uncertainty_beta": 0.0,
+        "value_clipping": false,
+        "artifact_dir": "artifacts_ablation_bug_unclippedO",
+        "squash_actions": false,
+        "clip_actions": true,
+        "iteration": [
+          1,
+          5
+        ],
+        "eval_mean": [
+          -0.4776082255610895,
+          -21.499684080430224
+        ],
+        "eval_std": [
+          0.800078148615733,
+          4.145410501985712
+        ],
+        "out_of_bounds_action_fraction": [
+          0.3203125,
+          0.3133138020833333
+        ],
+        "policy_loss": [
+          -0.023941057309275492,
+          -0.03443576601566747
+        ],
+        "value_loss": [
+          6.348069251328707,
+          10.107535979151725
+        ],
+        "oracle_agreement": [
+          100.0,
+          85.0
+        ],
+        "reward_correlation": [
+          -0.1244521599264822,
+          -0.010254285260092451
+        ],
+        "reward_model_loss": [
+          0.0,
+          0.12604435401444788
+        ],
+        "ensemble_disagreement": [
+          0.0,
+          0.0
+        ],
+        "num_preferences": [
+          20,
+          100
+        ],
+        "reward_mean": [
+          -0.17226676642894745,
+          -0.32482805848121643
+        ],
+        "reward_std": [
+          0.14158612489700317,
+          0.9854239821434021
+        ],
+        "final_return": -21.499684080430224,
+        "final_std": 4.145410501985712
+      },
+      "456": {
+        "condition": "B",
+        "seed": 456,
+        "env_name": "HalfCheetah-v4",
+        "total_iterations": 5,
+        "rollout_steps": 2048,
+        "fifo_capacity": 2000,
+        "active_query": false,
+        "uncertainty_beta": 0.0,
+        "value_clipping": false,
+        "artifact_dir": "artifacts_ablation_bug_unclippedO",
+        "squash_actions": false,
+        "clip_actions": true,
+        "iteration": [
+          1,
+          5
+        ],
+        "eval_mean": [
+          -0.20016089436207835,
+          19.223307537779277
+        ],
+        "eval_std": [
+          0.4869046983309225,
+          1.0131567066376956
+        ],
+        "out_of_bounds_action_fraction": [
+          0.3164876302083333,
+          0.317138671875
+        ],
+        "policy_loss": [
+          -0.026374970976030455,
+          -0.03361952436389402
+        ],
+        "value_loss": [
+          0.3018424415960908,
+          11.86159846931696
+        ],
+        "oracle_agreement": [
+          100.0,
+          80.0
+        ],
+        "reward_correlation": [
+          0.022461397041071883,
+          -0.04127884624702681
+        ],
+        "reward_model_loss": [
+          0.0,
+          0.2048452208051458
+        ],
+        "ensemble_disagreement": [
+          0.0,
+          0.0
+        ],
+        "num_preferences": [
+          20,
+          100
+        ],
+        "reward_mean": [
+          -0.04837336018681526,
+          -0.4814912676811218
+        ],
+        "reward_std": [
+          0.13722875714302063,
+          0.6099063754081726
+        ],
+        "final_return": 19.223307537779277,
+        "final_std": 1.0131567066376956
+      },
+      "123": {
+        "condition": "B",
+        "seed": 123,
+        "env_name": "HalfCheetah-v4",
+        "total_iterations": 5,
+        "rollout_steps": 2048,
+        "fifo_capacity": 2000,
+        "active_query": false,
+        "uncertainty_beta": 0.0,
+        "value_clipping": false,
+        "artifact_dir": "artifacts_ablation_bug_unclippedO",
+        "squash_actions": false,
+        "clip_actions": true,
+        "iteration": [
+          1,
+          5
+        ],
+        "eval_mean": [
+          -0.3765317425229622,
+          -3.573991364271113
+        ],
+        "eval_std": [
+          0.8463649015344863,
+          0.6701829191120129
+        ],
+        "out_of_bounds_action_fraction": [
+          0.31486002604166663,
+          0.30989583333333337
+        ],
+        "policy_loss": [
+          -0.020899675542023034,
+          -0.030705779982963578
+        ],
+        "value_loss": [
+          2.2486870935186745,
+          11.056128596514464
+        ],
+        "oracle_agreement": [
+          100.0,
+          85.0
+        ],
+        "reward_correlation": [
+          0.00833894766915469,
+          -0.0814291705809102
+        ],
+        "reward_model_loss": [
+          0.0,
+          0.15486241927137598
+        ],
+        "ensemble_disagreement": [
+          0.0,
+          0.0
+        ],
+        "num_preferences": [
+          20,
+          100
+        ],
+        "reward_mean": [
+          -0.11086416989564896,
+          -0.4203478991985321
+        ],
+        "reward_std": [
+          0.15502919256687164,
+          0.6328258514404297
+        ],
+        "final_return": -3.573991364271113,
+        "final_std": 0.6701829191120129
+      }
+    },
+    "O_unclipped": {
+      "42": {
+        "condition": "O",
+        "seed": 42,
+        "env_name": "HalfCheetah-v4",
+        "total_iterations": 5,
+        "rollout_steps": 2048,
+        "fifo_capacity": 2000,
+        "active_query": false,
+        "uncertainty_beta": 0.0,
+        "value_clipping": false,
+        "artifact_dir": "artifacts_ablation_bug_unclippedO",
+        "squash_actions": false,
+        "clip_actions": false,
+        "iteration": [
+          1,
+          5
+        ],
+        "eval_mean": [
+          -0.27602083208674166,
+          -1.6367907259059553
+        ],
+        "eval_std": [
+          0.7778619406172669,
+          0.7940130073581312
+        ],
+        "out_of_bounds_action_fraction": [
+          0.31315104166666663,
+          0.2939453125
+        ],
+        "policy_loss": [
+          -0.027152852626750247,
+          -0.030381819178001025
+        ],
+        "value_loss": [
+          134.584410071373,
+          65.43155418634414
+        ],
+        "oracle_agreement": [
+          100.0,
+          100.0
+        ],
+        "reward_correlation": [
+          1.0,
+          1.0
+        ],
+        "reward_model_loss": [
+          0.0,
+          0.0
+        ],
+        "ensemble_disagreement": [
+          0.0,
+          0.0
+        ],
+        "num_preferences": [
+          0,
+          0
+        ],
+        "reward_mean": [
+          -0.6835338473320007,
+          -0.6649293899536133
+        ],
+        "reward_std": [
+          0.7759451866149902,
+          0.8654263019561768
+        ],
+        "final_return": -1.6367907259059553,
+        "final_std": 0.7940130073581312
+      },
+      "123": {
+        "condition": "O",
+        "seed": 123,
+        "env_name": "HalfCheetah-v4",
+        "total_iterations": 5,
+        "rollout_steps": 2048,
+        "fifo_capacity": 2000,
+        "active_query": false,
+        "uncertainty_beta": 0.0,
+        "value_clipping": false,
+        "artifact_dir": "artifacts_ablation_bug_unclippedO",
+        "squash_actions": false,
+        "clip_actions": false,
+        "iteration": [
+          1,
+          5
+        ],
+        "eval_mean": [
+          -0.1760917244347139,
+          -4.31275819516838
+        ],
+        "eval_std": [
+          0.8894996070727388,
+          0.5529339550746412
+        ],
+        "out_of_bounds_action_fraction": [
+          0.317626953125,
+          0.29752604166666663
+        ],
+        "policy_loss": [
+          -0.02335444504133193,
+          -0.031025359718478286
+        ],
+        "value_loss": [
+          75.80302737951278,
+          43.85741963982582
+        ],
+        "oracle_agreement": [
+          100.0,
+          100.0
+        ],
+        "reward_correlation": [
+          1.0,
+          1.0
+        ],
+        "reward_model_loss": [
+          0.0,
+          0.0
+        ],
+        "ensemble_disagreement": [
+          0.0,
+          0.0
+        ],
+        "num_preferences": [
+          0,
+          0
+        ],
+        "reward_mean": [
+          -0.48651883006095886,
+          -0.6302616596221924
+        ],
+        "reward_std": [
+          0.8196000456809998,
+          0.7954932451248169
+        ],
+        "final_return": -4.31275819516838,
+        "final_std": 0.5529339550746412
+      },
+      "456": {
+        "condition": "O",
+        "seed": 456,
+        "env_name": "HalfCheetah-v4",
+        "total_iterations": 5,
+        "rollout_steps": 2048,
+        "fifo_capacity": 2000,
+        "active_query": false,
+        "uncertainty_beta": 0.0,
+        "value_clipping": false,
+        "artifact_dir": "artifacts_ablation_bug_unclippedO",
+        "squash_actions": false,
+        "clip_actions": false,
+        "iteration": [
+          1,
+          5
+        ],
+        "eval_mean": [
+          -0.244920704680696,
+          -0.7291962773461818
+        ],
+        "eval_std": [
+          0.35260314343234195,
+          1.259959747073798
+        ],
+        "out_of_bounds_action_fraction": [
+          0.3077799479166667,
+          0.29296875
+        ],
+        "policy_loss": [
+          -0.026014376967214047,
+          -0.032728231433429754
+        ],
+        "value_loss": [
+          108.68713089227677,
+          54.85690402984619
+        ],
+        "oracle_agreement": [
+          100.0,
+          100.0
+        ],
+        "reward_correlation": [
+          1.0,
+          1.0
+        ],
+        "reward_model_loss": [
+          0.0,
+          0.0
+        ],
+        "ensemble_disagreement": [
+          0.0,
+          0.0
+        ],
+        "num_preferences": [
+          0,
+          0
+        ],
+        "reward_mean": [
+          -0.6117223501205444,
+          -0.6888440847396851
+        ],
+        "reward_std": [
+          0.7842568159103394,
+          0.8571678400039673
+        ],
+        "final_return": -0.7291962773461818,
+        "final_std": 1.259959747073798
+      }
+    }
+  }
+}
